@@ -55,6 +55,7 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="photos.js"></script>
 
   <!-- Dynamic Image & Video Loader -->
   <script>
@@ -65,8 +66,16 @@
       const lbVideo = document.getElementById('lightboxVideo');
       const lbDate = document.getElementById('lightboxDate');
       const basePath = 'img/';
-      const extensions = ['jpg', 'png', 'mp4', 'jpeg', 'gif', 'webp', 'webm', 'mov'];
-      const videoExtRegex = /\.(mp4|webm|mov)$/i;
+      const videoExtRegex = /\.(mp4|webm|mov|m4v)$/i;
+
+      const encodePath = (p) => p.split('/').map(encodeURIComponent).join('/');
+
+      const formatDatePtBR = (iso) => {
+        if (!iso) return null;
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return null;
+        return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+      };
 
       const photos = [];
       let activePhotoIndex = 0;
@@ -127,17 +136,12 @@
             try {
               const res = await fetch(item.url, { method: 'HEAD' });
               const dateHeader = res.ok ? res.headers.get('Last-Modified') : null;
-              if (dateHeader) {
-                const d = new Date(dateHeader);
-                item.date = d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
-              } else {
-                item.date = 'Data desconhecida';
-              }
+              item.date = formatDatePtBR(dateHeader) || 'Data desconhecida';
             } catch (e) {
-              item.date = 'Disponível apenas online (GitHub)';
+              item.date = 'Data desconhecida';
             }
           } else {
-            item.date = 'Disponível apenas online (GitHub)';
+            item.date = 'Data desconhecida';
           }
           if (activeItems[activePhotoIndex] === item) {
             lbDate.innerText = `Data: ${item.date}`;
@@ -215,15 +219,19 @@
         }
       }, { passive: true });
 
-      const thumbsPath = 'thumbs/';
+      const appendMediaToGrid = ({ src, thumb, label, isVideo, date }) => {
+        const formattedDate = formatDatePtBR(date);
+        const encodedSrc = encodePath(src);
+        const encodedThumb = thumb ? encodePath(thumb) : null;
 
-      const appendMediaToGrid = (mediaUrl, label, isVideo, prepend = false) => {
-        const mediaObj = { url: mediaUrl, date: null, dateFetched: false, isVideo: !!isVideo, removed: false };
-        if (prepend) {
-          photos.unshift(mediaObj);
-        } else {
-          photos.push(mediaObj);
-        }
+        const mediaObj = {
+          url: encodedSrc,
+          date: formattedDate,
+          dateFetched: !!formattedDate,
+          isVideo: !!isVideo,
+          removed: false
+        };
+        photos.push(mediaObj);
 
         const item = document.createElement('div');
         item.className = 'vsco-item';
@@ -238,67 +246,60 @@
           if (idx !== -1) showPhoto(idx);
         };
 
-        const baseNum = label ? label.replace(/\.[^.]+$/, '') : '';
-        const thumbUrl = `${thumbsPath}${baseNum}.webp`;
-
-        const imgElement = document.createElement('img');
-        imgElement.decoding = 'async';
-        imgElement.alt = label || 'Fototeca';
-        imgElement.style.cursor = 'pointer';
-
-        imgElement.onload = () => {
-          imgElement.classList.add('loaded');
-          spinner.remove();
+        const mountVideoPreview = () => {
+          const vidElement = document.createElement('video');
+          vidElement.src = `${encodedSrc}#t=0.1`;
+          vidElement.muted = true;
+          vidElement.playsInline = true;
+          vidElement.preload = 'metadata';
+          vidElement.style.cursor = 'pointer';
+          vidElement.onloadeddata = () => {
+            vidElement.classList.add('loaded');
+            spinner.remove();
+          };
+          vidElement.onerror = () => {
+            mediaObj.removed = true;
+            item.remove();
+          };
+          vidElement.addEventListener('click', openThisItem);
+          item.insertBefore(vidElement, item.firstChild);
         };
 
-        const altExts = ['webp', 'jpg', 'jpeg', 'png', 'gif'];
-        let altIdx = 0;
-        let triedOriginal = false;
+        if (isVideo && !encodedThumb) {
+          mountVideoPreview();
+        } else {
+          const imgElement = document.createElement('img');
+          imgElement.loading = 'lazy';
+          imgElement.decoding = 'async';
+          imgElement.alt = label || 'Fototeca';
+          imgElement.style.cursor = 'pointer';
 
-        imgElement.onerror = () => {
-          if (isVideo) {
-            // Fallback if a newly added video has no thumbnail in thumbs/ yet
-            imgElement.remove();
-            const vidElement = document.createElement('video');
-            vidElement.src = `${mediaUrl}#t=0.1`;
-            vidElement.muted = true;
-            vidElement.playsInline = true;
-            vidElement.preload = 'metadata';
-            vidElement.style.cursor = 'pointer';
-            vidElement.onloadeddata = () => {
-              vidElement.classList.add('loaded');
-              spinner.remove();
-            };
-            vidElement.onerror = () => {
-              mediaObj.removed = true;
-              item.remove();
-            };
-            vidElement.addEventListener('click', openThisItem);
-            item.insertBefore(vidElement, item.firstChild);
-            return;
-          }
+          imgElement.onload = () => {
+            imgElement.classList.add('loaded');
+            spinner.remove();
+          };
 
-          if (!triedOriginal) {
-            triedOriginal = true;
-            imgElement.src = mediaObj.url;
-            return;
-          }
+          let triedOriginal = !encodedThumb;
 
-          while (altIdx < altExts.length) {
-            const tryUrl = `${basePath}${baseNum}.${altExts[altIdx++]}`;
-            if (tryUrl !== mediaObj.url) {
-              mediaObj.url = tryUrl;
-              imgElement.src = tryUrl;
+          imgElement.onerror = () => {
+            if (isVideo) {
+              imgElement.remove();
+              mountVideoPreview();
               return;
             }
-          }
-          mediaObj.removed = true;
-          item.remove();
-        };
+            if (!triedOriginal) {
+              triedOriginal = true;
+              imgElement.src = encodedSrc;
+              return;
+            }
+            mediaObj.removed = true;
+            item.remove();
+          };
 
-        imgElement.addEventListener('click', openThisItem);
-        imgElement.src = thumbUrl;
-        item.appendChild(imgElement);
+          imgElement.addEventListener('click', openThisItem);
+          imgElement.src = encodedThumb || encodedSrc;
+          item.appendChild(imgElement);
+        }
 
         if (isVideo) {
           const badge = document.createElement('div');
@@ -307,132 +308,88 @@
           item.appendChild(badge);
         }
 
-        if (prepend && grid.firstChild) {
-          grid.insertBefore(item, grid.firstChild);
-        } else {
-          grid.appendChild(item);
+        grid.appendChild(item);
+      };
+
+      const renderCatalog = (entries) => {
+        for (const entry of entries) {
+          if (!entry || !entry.src) continue;
+          const isVideo = entry.type === 'video' || videoExtRegex.test(entry.src);
+          appendMediaToGrid({
+            src: entry.src,
+            thumb: entry.thumb || null,
+            label: entry.name || entry.src.split('/').pop(),
+            isVideo,
+            date: entry.date || entry.added || null
+          });
         }
       };
 
-      // Try automatic folder discovery first (works on GitHub Pages and local HTTP servers like Live Server)
-      const tryAutoDiscoverFolder = async () => {
-        const mediaRegex = /\.(jpe?g|png|gif|webp|mp4|webm|mov)$/i;
-
-        // 1. GitHub Pages automatic API listing (reads any file name in img/)
-        if (window.location.hostname.endsWith('github.io')) {
-          try {
-            const owner = window.location.hostname.split('.')[0];
-            const pathParts = window.location.pathname.split('/').filter(Boolean);
-            const repo = (pathParts.length > 0 && !pathParts[0].endsWith('.html'))
-              ? pathParts[0]
-              : `${owner}.github.io`;
-            const apiRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${basePath.replace(/\/$/, '')}`);
-            if (apiRes.ok) {
-              const files = await apiRes.json();
-              if (Array.isArray(files)) {
-                const mediaFiles = files
-                  .filter(f => f.type === 'file' && mediaRegex.test(f.name))
-                  .sort((a, b) => b.name.localeCompare(a.name, undefined, { numeric: true, sensitivity: 'base' }));
-                if (mediaFiles.length > 0) {
-                  for (const f of mediaFiles) {
-                    const url = `${basePath}${encodeURIComponent(f.name)}`;
-                    appendMediaToGrid(url, f.name, videoExtRegex.test(f.name));
-                  }
-                  return true;
-                }
-              }
-            }
-          } catch (e) {}
+      const loadLocalDirFallback = async () => {
+        if (!window.location.protocol.startsWith('http')) return false;
+        const mediaRegex = /\.(jpe?g|png|gif|webp|avif|bmp|mp4|webm|mov|m4v)$/i;
+        try {
+          const dirRes = await fetch(basePath);
+          if (!dirRes.ok) return false;
+          const html = await dirRes.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const names = Array.from(doc.querySelectorAll('a'))
+            .map(a => a.getAttribute('href'))
+            .filter(h => h && mediaRegex.test(h))
+            .map(h => decodeURIComponent(h.split('/').pop()))
+            .filter((v, i, arr) => arr.indexOf(v) === i)
+            .sort((a, b) => b.localeCompare(a, undefined, { numeric: true, sensitivity: 'base' }));
+          if (names.length === 0) return false;
+          for (const name of names) {
+            appendMediaToGrid({
+              src: `${basePath}${name}`,
+              thumb: `thumbs/${name}.webp`,
+              label: name,
+              isVideo: videoExtRegex.test(name),
+              date: null
+            });
+          }
+          return true;
+        } catch (e) {
+          return false;
         }
+      };
 
-        // 2. Local HTTP server directory listing (e.g. VS Code Live Server / python http.server)
+      const loadGallery = async () => {
+        // 1. Primary: photos.json generated automatically by GitHub Actions
         if (window.location.protocol.startsWith('http')) {
           try {
-            const dirRes = await fetch(basePath);
-            if (dirRes.ok) {
-              const html = await dirRes.text();
-              const doc = new DOMParser().parseFromString(html, 'text/html');
-              const hrefs = Array.from(doc.querySelectorAll('a'))
-                .map(a => a.getAttribute('href'))
-                .filter(h => h && mediaRegex.test(h))
-                .map(h => decodeURIComponent(h.split('/').pop()))
-                .filter((v, i, arr) => arr.indexOf(v) === i)
-                .sort((a, b) => b.localeCompare(a, undefined, { numeric: true, sensitivity: 'base' }));
-              if (hrefs.length > 0) {
-                for (const name of hrefs) {
-                  const url = `${basePath}${encodeURIComponent(name)}`;
-                  appendMediaToGrid(url, name, videoExtRegex.test(name));
+            const res = await fetch(`photos.json?v=${Date.now()}`, { cache: 'no-store' });
+            if (res.ok) {
+              const entries = await res.json();
+              if (Array.isArray(entries)) {
+                if (entries.length > 0) {
+                  renderCatalog(entries);
+                  return;
                 }
-                return true;
+                // On local dev servers, fall back to directory listing if photos.json is still empty
+                const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+                if (isLocal && await loadLocalDirFallback()) return;
+                return;
               }
             }
           } catch (e) {}
         }
 
-        return false;
+        // 2. Offline file:// or fallback: photos.js generated alongside photos.json
+        if (Array.isArray(window.GALLERY_PHOTOS) && window.GALLERY_PHOTOS.length > 0) {
+          renderCatalog(window.GALLERY_PHOTOS);
+          return;
+        }
+
+        // 3. Last-resort local HTTP directory listing
+        await loadLocalDirFallback();
       };
 
-      const discovered = await tryAutoDiscoverFolder();
-
-      // 3. Fast manifest + lightweight probe for new files when opened via local file://
-      if (!discovered) {
-        const knownFiles = [
-          '82.webp','81.webp','80.mp4',
-          '79.webp','78.webp','77.webp','76.webp','75.webp','74.webp','73.webp','72.webp','71.webp',
-          '70.webp','69.webp','68.webp','67.webp','66.webp','65.webp','64.webp','63.webp','62.webp','61.webp',
-          '60.webp','59.webp','58.webp','57.webp','56.webp','55.webp','54.webp','53.webp','52.webp','51.webp',
-          '50.webp','49.webp','48.webp','47.webp','46.webp','45.webp','44.webp','43.webp','42.webp','41.webp',
-          '40.webp','39.webp','38.webp','37.webp','36.webp','35.webp','34.webp','33.webp','32.webp','31.webp',
-          '30.webp','29.webp','28.webp','27.webp','26.webp','25.webp','24.webp','23.webp','22.webp','21.webp',
-          '20.webp','19.webp','18.webp','17.webp','16.webp','15.webp','14.webp','13.webp','12.mp4','11.webp',
-          '10.webp','9.webp','8.webp','7.webp','6.webp','5.webp','4.webp','3.webp','2.webp','1.webp',
-          '0.webp'
-        ];
-
-        for (const name of knownFiles) {
-          appendMediaToGrid(`${basePath}${name}`, name, videoExtRegex.test(name));
-        }
-
-        // Also check gently in the background if any new numbered files (83+) were added
-        const probeSingleNumber = async (num) => {
-          for (const ext of ['webp', 'jpg', 'jpeg', 'png', 'gif', 'mp4']) {
-            const url = `${basePath}${num}.${ext}`;
-            const isVideo = ext === 'mp4';
-            const exists = await new Promise((resolve) => {
-              if (isVideo) {
-                const v = document.createElement('video');
-                v.preload = 'metadata';
-                v.onloadedmetadata = () => { v.src = ''; resolve(true); };
-                v.onerror = () => resolve(false);
-                v.src = url;
-              } else {
-                const img = new Image();
-                img.onload = () => resolve(true);
-                img.onerror = () => resolve(false);
-                img.src = url;
-              }
-            });
-            if (exists) return { url, name: `${num}.${ext}`, isVideo };
-          }
-          return null;
-        };
-
-        let nextNum = 83;
-        let misses = 0;
-        while (misses < 5) {
-          const found = await probeSingleNumber(nextNum);
-          if (found) {
-            misses = 0;
-            appendMediaToGrid(found.url, found.name, found.isVideo, true);
-          } else {
-            misses++;
-          }
-          nextNum++;
-        }
-      }
+      await loadGallery();
 
       if (photos.length === 0) {
-        grid.innerHTML = '<p style="color: #666; text-align: center; width: 100%;">Nenhuma foto encontrada na pasta img/.</p>';
+        grid.innerHTML = '<p style="grid-column: 1 / -1; color: #666; text-align: center; width: 100%;">Nenhuma foto encontrada na pasta img/.</p>';
       }
     });
   </script>
