@@ -1,14 +1,5 @@
 window.GALLERY_PHOTOS = [
   {
-    "name": "80.mp4",
-    "src": "img/80.mp4",
-    "thumb": "thumbs/80.mp4.webp",
-    "type": "video",
-    "date": "2026-12-08T22:58:24-04:00",
-    "added": "2026-12-08T22:58:24-04:00",
-    "hash": "fcdf0f307de8"
-  },
-  {
     "name": "12.mp4",
     "src": "img/12.mp4",
     "thumb": "thumbs/12.mp4.webp",
@@ -421,6 +412,15 @@ window.GALLERY_PHOTOS = [
     "date": "2026-12-08T22:46:34-04:00",
     "added": "2026-12-08T22:46:34-04:00",
     "hash": "abafb574c8c8"
+  },
+  {
+    "name": "80.mp4",
+    "src": "img/80.mp4",
+    "thumb": "thumbs/80.mp4.webp",
+    "type": "video",
+    "date": "2026-12-08T22:45:00-04:00",
+    "added": "2026-12-08T22:45:00-04:00",
+    "hash": "fcdf0f307de8"
   },
   {
     "name": "34.webp",
