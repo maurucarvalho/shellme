@@ -1,5 +1,158 @@
 window.GALLERY_PHOTOS = [
   {
+    "name": "81.webp",
+    "src": "img/81.webp",
+    "thumb": "thumbs/81.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:54:56-04:00",
+    "added": "2026-12-08T22:54:56-04:00",
+    "hash": "0bd9544d7517"
+  },
+  {
+    "name": "79.webp",
+    "src": "img/79.webp",
+    "thumb": "thumbs/79.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:54:56-04:00",
+    "added": "2026-12-08T22:54:56-04:00",
+    "hash": "54ee3aaa51cd"
+  },
+  {
+    "name": "78.webp",
+    "src": "img/78.webp",
+    "thumb": "thumbs/78.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:54:56-04:00",
+    "added": "2026-12-08T22:54:56-04:00",
+    "hash": "cedfa4aba4f1"
+  },
+  {
+    "name": "77.webp",
+    "src": "img/77.webp",
+    "thumb": "thumbs/77.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:54:56-04:00",
+    "added": "2026-12-08T22:54:56-04:00",
+    "hash": "2151b932d85b"
+  },
+  {
+    "name": "76.webp",
+    "src": "img/76.webp",
+    "thumb": "thumbs/76.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:54:56-04:00",
+    "added": "2026-12-08T22:54:56-04:00",
+    "hash": "4bf41e2f26e3"
+  },
+  {
+    "name": "75.webp",
+    "src": "img/75.webp",
+    "thumb": "thumbs/75.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:54:56-04:00",
+    "added": "2026-12-08T22:54:56-04:00",
+    "hash": "a14b0c32597c"
+  },
+  {
+    "name": "74.webp",
+    "src": "img/74.webp",
+    "thumb": "thumbs/74.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:54:56-04:00",
+    "added": "2026-12-08T22:54:56-04:00",
+    "hash": "4e9115cc2a7c"
+  },
+  {
+    "name": "73.webp",
+    "src": "img/73.webp",
+    "thumb": "thumbs/73.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:54:56-04:00",
+    "added": "2026-12-08T22:54:56-04:00",
+    "hash": "845c4d350595"
+  },
+  {
+    "name": "72.webp",
+    "src": "img/72.webp",
+    "thumb": "thumbs/72.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:54:56-04:00",
+    "added": "2026-12-08T22:54:56-04:00",
+    "hash": "5e6438907a98"
+  },
+  {
+    "name": "71.webp",
+    "src": "img/71.webp",
+    "thumb": "thumbs/71.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:54:56-04:00",
+    "added": "2026-12-08T22:54:56-04:00",
+    "hash": "f051c420852b"
+  },
+  {
+    "name": "69.webp",
+    "src": "img/69.webp",
+    "thumb": "thumbs/69.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:54:56-04:00",
+    "added": "2026-12-08T22:54:56-04:00",
+    "hash": "234dac221083"
+  },
+  {
+    "name": "68.webp",
+    "src": "img/68.webp",
+    "thumb": "thumbs/68.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:54:56-04:00",
+    "added": "2026-12-08T22:54:56-04:00",
+    "hash": "0a28dbdc6884"
+  },
+  {
+    "name": "67.webp",
+    "src": "img/67.webp",
+    "thumb": "thumbs/67.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:54:56-04:00",
+    "added": "2026-12-08T22:54:56-04:00",
+    "hash": "c9d4a7335cd5"
+  },
+  {
+    "name": "66.webp",
+    "src": "img/66.webp",
+    "thumb": "thumbs/66.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:54:56-04:00",
+    "added": "2026-12-08T22:54:56-04:00",
+    "hash": "472c38f8178e"
+  },
+  {
+    "name": "65.webp",
+    "src": "img/65.webp",
+    "thumb": "thumbs/65.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:54:56-04:00",
+    "added": "2026-12-08T22:54:56-04:00",
+    "hash": "d4299ad015a9"
+  },
+  {
+    "name": "64.webp",
+    "src": "img/64.webp",
+    "thumb": "thumbs/64.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:54:56-04:00",
+    "added": "2026-12-08T22:54:56-04:00",
+    "hash": "b2f937af4023"
+  },
+  {
+    "name": "63.webp",
+    "src": "img/63.webp",
+    "thumb": "thumbs/63.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:54:56-04:00",
+    "added": "2026-12-08T22:54:56-04:00",
+    "hash": "828bcf12123c"
+  },
+  {
     "name": "62.webp",
     "src": "img/62.webp",
     "thumb": "thumbs/62.webp.webp",
