@@ -1,5 +1,23 @@
 window.GALLERY_PHOTOS = [
   {
+    "name": "80.mp4",
+    "src": "img/80.mp4",
+    "thumb": "thumbs/80.mp4.webp",
+    "type": "video",
+    "date": "2026-12-08T22:58:24-04:00",
+    "added": "2026-12-08T22:58:24-04:00",
+    "hash": "fcdf0f307de8"
+  },
+  {
+    "name": "12.mp4",
+    "src": "img/12.mp4",
+    "thumb": "thumbs/12.mp4.webp",
+    "type": "video",
+    "date": "2026-12-08T22:58:24-04:00",
+    "added": "2026-12-08T22:58:24-04:00",
+    "hash": "fb4e5c49bc5a"
+  },
+  {
     "name": "81.webp",
     "src": "img/81.webp",
     "thumb": "thumbs/81.webp.webp",
