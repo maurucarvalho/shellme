@@ -1,5 +1,131 @@
 window.GALLERY_PHOTOS = [
   {
+    "name": "62.webp",
+    "src": "img/62.webp",
+    "thumb": "thumbs/62.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:52:33-04:00",
+    "added": "2026-12-08T22:52:33-04:00",
+    "hash": "43465adb5558"
+  },
+  {
+    "name": "61.webp",
+    "src": "img/61.webp",
+    "thumb": "thumbs/61.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:52:33-04:00",
+    "added": "2026-12-08T22:52:33-04:00",
+    "hash": "bccb0b720da3"
+  },
+  {
+    "name": "60.webp",
+    "src": "img/60.webp",
+    "thumb": "thumbs/60.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:52:33-04:00",
+    "added": "2026-12-08T22:52:33-04:00",
+    "hash": "513f7b6cdac3"
+  },
+  {
+    "name": "59.webp",
+    "src": "img/59.webp",
+    "thumb": "thumbs/59.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:52:33-04:00",
+    "added": "2026-12-08T22:52:33-04:00",
+    "hash": "f18da834c644"
+  },
+  {
+    "name": "58.webp",
+    "src": "img/58.webp",
+    "thumb": "thumbs/58.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:52:33-04:00",
+    "added": "2026-12-08T22:52:33-04:00",
+    "hash": "b0ea857d4398"
+  },
+  {
+    "name": "57.webp",
+    "src": "img/57.webp",
+    "thumb": "thumbs/57.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:52:33-04:00",
+    "added": "2026-12-08T22:52:33-04:00",
+    "hash": "03998ced0f60"
+  },
+  {
+    "name": "56.webp",
+    "src": "img/56.webp",
+    "thumb": "thumbs/56.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:52:33-04:00",
+    "added": "2026-12-08T22:52:33-04:00",
+    "hash": "87ad61849198"
+  },
+  {
+    "name": "55.webp",
+    "src": "img/55.webp",
+    "thumb": "thumbs/55.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:52:33-04:00",
+    "added": "2026-12-08T22:52:33-04:00",
+    "hash": "aad0318958e3"
+  },
+  {
+    "name": "54.webp",
+    "src": "img/54.webp",
+    "thumb": "thumbs/54.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:52:33-04:00",
+    "added": "2026-12-08T22:52:33-04:00",
+    "hash": "4153a011605b"
+  },
+  {
+    "name": "53.webp",
+    "src": "img/53.webp",
+    "thumb": "thumbs/53.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:52:33-04:00",
+    "added": "2026-12-08T22:52:33-04:00",
+    "hash": "f56b4e87640f"
+  },
+  {
+    "name": "52.webp",
+    "src": "img/52.webp",
+    "thumb": "thumbs/52.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:52:33-04:00",
+    "added": "2026-12-08T22:52:33-04:00",
+    "hash": "27329c2db584"
+  },
+  {
+    "name": "51.webp",
+    "src": "img/51.webp",
+    "thumb": "thumbs/51.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:52:33-04:00",
+    "added": "2026-12-08T22:52:33-04:00",
+    "hash": "0df080bdd177"
+  },
+  {
+    "name": "50.webp",
+    "src": "img/50.webp",
+    "thumb": "thumbs/50.webp.webp",
+    "type": "image",
+    "date": "2026-12-08T22:52:33-04:00",
+    "added": "2026-12-08T22:52:33-04:00",
+    "hash": "6566284c0aad"
+  },
+  {
+    "name": "49.jpg",
+    "src": "img/49.jpg",
+    "thumb": "thumbs/49.jpg.webp",
+    "type": "image",
+    "date": "2026-12-04T18:31:17",
+    "added": "2026-12-08T22:52:33-04:00",
+    "hash": "23cddc4acac6"
+  },
+  {
     "name": "48.webp",
     "src": "img/48.webp",
     "thumb": "thumbs/48.webp.webp",
