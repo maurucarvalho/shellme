@@ -1,5 +1,23 @@
 [
   {
+    "name": "20261204_183352.jpg",
+    "src": "img/20261204_183352.jpg",
+    "thumb": "thumbs/20261204_183352.jpg.webp",
+    "type": "image",
+    "date": "2026-12-04T18:33:53",
+    "added": "2026-12-08T23:10:44-04:00",
+    "hash": "94fb2f82d535"
+  },
+  {
+    "name": "20261204_174446.jpg",
+    "src": "img/20261204_174446.jpg",
+    "thumb": "thumbs/20261204_174446.jpg.webp",
+    "type": "image",
+    "date": "2026-12-04T17:44:46",
+    "added": "2026-12-08T23:10:44-04:00",
+    "hash": "0d6bb5d84516"
+  },
+  {
     "name": "12.mp4",
     "src": "img/12.mp4",
     "thumb": "thumbs/12.mp4.webp",
